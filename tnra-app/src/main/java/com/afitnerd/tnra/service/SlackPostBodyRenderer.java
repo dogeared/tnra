@@ -19,9 +19,9 @@ public class SlackPostBodyRenderer {
         Intro intro = post.getIntro();
         if (intro != null && hasAnyIntro(intro)) {
             sb.append("*Intro*\n");
-            appendField(sb, "What I Don't Want You To Know", intro.getWidwytk());
+            appendMarkdownField(sb, "What I Don't Want You To Know", intro.getWidwytk());
             appendField(sb, "Kryptonite", intro.getKryptonite());
-            appendField(sb, "What and When", intro.getWhatAndWhen());
+            appendMarkdownField(sb, "What and When", intro.getWhatAndWhen());
         }
 
         appendCategory(sb, "Personal", post.getPersonal());
@@ -39,8 +39,8 @@ public class SlackPostBodyRenderer {
             sb.append("\n");
         }
         sb.append("*").append(title).append("*\n");
-        appendField(sb, "Best", category.getBest());
-        appendField(sb, "Worst", category.getWorst());
+        appendMarkdownField(sb, "Best", category.getBest());
+        appendMarkdownField(sb, "Worst", category.getWorst());
     }
 
     /**
@@ -60,9 +60,23 @@ public class SlackPostBodyRenderer {
         if (isBlank(value)) {
             return;
         }
+        appendQuoted(sb, label, MarkdownText.escapeSlack(value));
+    }
+
+    /**
+     * Same layout as {@link #appendField}, for the fields that are stored as markdown:
+     * the value is translated to Slack mrkdwn so its formatting carries over.
+     */
+    private void appendMarkdownField(StringBuilder sb, String label, String markdown) {
+        if (isBlank(markdown)) {
+            return;
+        }
+        appendQuoted(sb, label, MarkdownText.toSlackMrkdwn(markdown));
+    }
+
+    private void appendQuoted(StringBuilder sb, String label, String mrkdwn) {
         sb.append("*").append(label).append(":*\n");
-        String escaped = escape(value);
-        for (String line : escaped.split("\\r?\\n", -1)) {
+        for (String line : mrkdwn.split("\\r?\\n", -1)) {
             sb.append("> ").append(line).append("\n");
         }
     }
@@ -75,10 +89,5 @@ public class SlackPostBodyRenderer {
 
     private boolean isBlank(String s) {
         return s == null || s.isBlank();
-    }
-
-    /** Slack mrkdwn-safe escape: only HTML-style chars need encoding in text payloads. */
-    private String escape(String input) {
-        return input.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 }

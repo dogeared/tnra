@@ -2,6 +2,20 @@
 
 All notable changes to TNRA are documented in this file.
 
+## [11.0.0] - 2026-11-29
+
+### Added
+- **Rich text editor on posts.** The eight long-text fields on a post (What I Don't Want You To Know, What and When, and Best/Worst for Personal, Family and Work) are now a WYSIWYG editor with bold, italic, strikethrough, heading, bulleted list, numbered list and quote. Completed posts show the same content formatted and read-only. On touch screens the toolbar buttons are 44px and the toolbar scrolls sideways when it runs out of room. Kryptonite stays a plain single-line field.
+- **`db_plaintext.py` views the dev database decrypted.** A plain `SELECT` shows `ENC:...` for everything the app encrypts; this read-only script unwraps the data key with `TNRA_ENCRYPTION_MASTER_KEY` from `.env` and prints rows as the app sees them (`./db_plaintext.py post --id 4`, `--user <email>`, `--where`, `--json`). `./db_plaintext.py --audit` lists any value in an encrypted column that is stored unencrypted and exits non-zero if it finds one. It talks to the dockerized dev MySQL and needs the Python `cryptography` package.
+
+### Changed
+- **Post text is stored as markdown.** The editor reads and writes markdown, which is encrypted at rest exactly as before; there is no schema change and no migration. Posts written as plain text keep their line breaks (a single newline is a line break) and are only rewritten as markdown when someone edits and saves them. Markdown tables and images are not supported by the editor and are dropped when a post containing them is edited.
+- **Email and Slack render the markdown.** Post emails convert each field to HTML and Slack notifications convert it to Slack's own formatting, so neither shows raw markdown syntax. Raw HTML typed into a post is now escaped in emails, and links with unsafe targets (`javascript:` and the like) are dropped. The CSV export contains the markdown source.
+
+### Build
+- New npm dependencies for the editor (`@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/markdown`, pinned at 3.34.0) and a new Maven dependency for server-side rendering (`org.commonmark:commonmark` and its strikethrough extension, 0.33.0). Vaadin's production frontend build rejects npm versions published in the last 24 hours, so pin `@NpmPackage` versions that are at least a day old.
+- `__pycache__/` is ignored.
+
 ## [10.7.5] - 2026-11-05
 
 ### Changed

@@ -1873,14 +1873,14 @@ class PostViewTest {
     }
 
     private void fillIntroFields(PostView view) {
-        // Find TextAreas in the intro section
-        List<com.vaadin.flow.component.textfield.TextArea> textAreas = new java.util.ArrayList<>();
+        // Find markdown editors in the intro section
+        List<MarkdownEditor> textAreas = new java.util.ArrayList<>();
         List<com.vaadin.flow.component.textfield.TextField> textFields = new java.util.ArrayList<>();
-        collectFieldsOfType(view, com.vaadin.flow.component.textfield.TextArea.class, textAreas);
+        collectFieldsOfType(view, MarkdownEditor.class, textAreas);
         collectFieldsOfType(view, com.vaadin.flow.component.textfield.TextField.class, textFields);
 
-        // Set values for intro fields (WIDWYTK, What and When via TextArea, Kryptonite via TextField)
-        for (com.vaadin.flow.component.textfield.TextArea ta : textAreas) {
+        // Set values for intro fields (WIDWYTK, What and When via MarkdownEditor, Kryptonite via TextField)
+        for (MarkdownEditor ta : textAreas) {
             if (ta.getLabel() != null && ta.getLabel().contains("What I Don't")) {
                 ta.setValue("test widwytk");
             } else if (ta.getLabel() != null && ta.getLabel().contains("What and When")) {
@@ -1895,10 +1895,10 @@ class PostViewTest {
     }
 
     private void fillCategoryFields(PostView view) {
-        List<com.vaadin.flow.component.textfield.TextArea> textAreas = new java.util.ArrayList<>();
-        collectFieldsOfType(view, com.vaadin.flow.component.textfield.TextArea.class, textAreas);
+        List<MarkdownEditor> textAreas = new java.util.ArrayList<>();
+        collectFieldsOfType(view, MarkdownEditor.class, textAreas);
 
-        for (com.vaadin.flow.component.textfield.TextArea ta : textAreas) {
+        for (MarkdownEditor ta : textAreas) {
             if (ta.getLabel() != null && "Best".equals(ta.getLabel()) && (ta.getValue() == null || ta.getValue().isEmpty())) {
                 ta.setValue("test best value");
             } else if (ta.getLabel() != null && "Worst".equals(ta.getLabel()) && (ta.getValue() == null || ta.getValue().isEmpty())) {

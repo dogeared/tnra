@@ -31,31 +31,31 @@ public class EMailPostRenderer implements PostRenderer {
         sb.append("<h2>Intro:</h2>\n\n");
 
         sb.append("<h3>WIDWYTK:</h3>\n");
-        sb.append(doAppend(intro.getWidwytk())).append("\n\n");
+        sb.append(doAppendMarkdown(intro.getWidwytk())).append("\n\n");
 
         sb.append("<h3>Kryptonite:</h3>\n");
         sb.append(doAppend(intro.getKryptonite())).append("\n\n");
 
         sb.append("<h3>What and When:</h3>\n");
-        sb.append(doAppend(intro.getWhatAndWhen())).append("\n\n");
+        sb.append(doAppendMarkdown(intro.getWhatAndWhen())).append("\n\n");
 
         Category personal = post.getPersonal();
         sb.append("<h2>Personal:</h2>\n\n");
 
-        sb.append("<h3>Best:</h3>\n").append(doAppend(personal.getBest())).append("\n\n");
-        sb.append("<h3>Worst:</h3>\n").append(doAppend(personal.getWorst())).append("\n\n");
+        sb.append("<h3>Best:</h3>\n").append(doAppendMarkdown(personal.getBest())).append("\n\n");
+        sb.append("<h3>Worst:</h3>\n").append(doAppendMarkdown(personal.getWorst())).append("\n\n");
 
         Category family = post.getFamily();
         sb.append("<h2>Family:</h2>\n\n");
 
-        sb.append("<h3>Best:</h3>\n").append(doAppend(family.getBest())).append("\n\n");
-        sb.append("<h3>Worst:</h3>\n").append(doAppend(family.getWorst())).append("\n\n");
+        sb.append("<h3>Best:</h3>\n").append(doAppendMarkdown(family.getBest())).append("\n\n");
+        sb.append("<h3>Worst:</h3>\n").append(doAppendMarkdown(family.getWorst())).append("\n\n");
 
         Category work = post.getWork();
         sb.append("<h2>Work:</h2>\n\n");
 
-        sb.append("<h3>Best:</h3>\n").append(doAppend(work.getBest())).append("\n\n");
-        sb.append("<h3>Worst:</h3>\n").append(doAppend(work.getWorst())).append("\n\n");
+        sb.append("<h3>Best:</h3>\n").append(doAppendMarkdown(work.getBest())).append("\n\n");
+        sb.append("<h3>Worst:</h3>\n").append(doAppendMarkdown(work.getWorst())).append("\n\n");
 
         sb.append("<h2>Stats:</h2>\n\n");
         if (post.getStatValues() == null || post.getStatValues().isEmpty()) {
@@ -85,6 +85,14 @@ public class EMailPostRenderer implements PostRenderer {
     private String escapeHtml(String input) {
         if (input == null) return "";
         return input.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    }
+
+    /** Post text fields hold markdown; render it so the email shows the formatting. */
+    private String doAppendMarkdown(String markdown) {
+        if (markdown == null || markdown.isBlank()) {
+            return "<p>not set</p>";
+        }
+        return MarkdownText.toHtml(markdown);
     }
 
     private StringBuffer doAppend(String toAppend) {
