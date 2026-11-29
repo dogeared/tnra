@@ -112,19 +112,196 @@
    ========================================= */
 
 .post-textarea {
+    display: block;
     width: 100%;
     margin-bottom: 1.25rem;
 }
 
-/* Give textareas a comfortable minimum height */
-.post-textarea::part(input-field) {
-    min-height: 120px;
+/* --- Markdown editor (tnra-markdown-editor) ---
+   Styled to match the Vaadin inputs in theme.css: same border, radius,
+   hover and focus ring, so it reads as one more field in the form. */
+
+.post-textarea .md-label {
+    display: block;
+    padding-bottom: 0.5rem;
+    font-family: var(--tnra-font-family);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--tnra-text-secondary);
 }
 
-.post-textarea textarea {
+.post-textarea .md-box {
+    border: 1px solid var(--tnra-border);
+    border-radius: var(--tnra-radius-sm);
+    background: var(--tnra-surface);
+    transition: border-color var(--tnra-transition),
+                box-shadow var(--tnra-transition),
+                background var(--tnra-transition);
+}
+
+.post-textarea .md-box:hover {
+    border-color: var(--tnra-text-muted);
+}
+
+.post-textarea .md-box:focus-within {
+    border-color: var(--tnra-primary);
+    box-shadow: 0 0 0 3px var(--tnra-primary-light);
+}
+
+.post-textarea .md-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--tnra-border-subtle);
+    border-radius: var(--tnra-radius-sm) var(--tnra-radius-sm) 0 0;
+    background: var(--tnra-surface-dim);
+}
+
+.post-textarea .md-toolbar::-webkit-scrollbar {
+    display: none;
+}
+
+.post-textarea .md-toolbar[hidden] {
+    display: none;
+}
+
+.post-textarea .md-button {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: var(--tnra-radius-sm);
+    background: transparent;
+    color: var(--tnra-text-secondary);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background var(--tnra-transition), color var(--tnra-transition);
+}
+
+.post-textarea .md-button:focus-visible {
+    outline: 2px solid var(--tnra-primary);
+    outline-offset: -2px;
+}
+
+.post-textarea .md-button.is-active {
+    background: var(--tnra-primary-light);
+    color: var(--tnra-primary-text);
+}
+
+@media (hover: hover) {
+    .post-textarea .md-button:hover {
+        background: var(--tnra-primary-light);
+        color: var(--tnra-text);
+    }
+}
+
+.post-textarea .md-prose {
+    min-height: 120px;
+    padding: 0.75rem 0.875rem;
+    outline: none;
     font-family: var(--tnra-font-family);
+    font-size: 1rem; /* 16px — below this iOS zooms the page on focus */
     line-height: 1.7;
-    font-size: 1rem;
+    color: var(--tnra-text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.post-textarea .md-prose > :first-child {
+    margin-top: 0;
+}
+
+.post-textarea .md-prose > :last-child {
+    margin-bottom: 0;
+}
+
+.post-textarea .md-prose p {
+    margin: 0 0 0.75rem 0;
+}
+
+.post-textarea .md-prose h1,
+.post-textarea .md-prose h2,
+.post-textarea .md-prose h3 {
+    margin: 1rem 0 0.5rem 0;
+    font-family: var(--tnra-font-display);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: inherit;
+}
+
+/* Headings inside a field sit below the section title (1.25rem) in the hierarchy */
+.post-textarea .md-prose h1 { font-size: 1.2rem; }
+.post-textarea .md-prose h2 { font-size: 1.1rem; }
+.post-textarea .md-prose h3 { font-size: 1rem; }
+
+.post-textarea .md-prose ul,
+.post-textarea .md-prose ol {
+    margin: 0 0 0.75rem 0;
+    padding-left: 1.5rem;
+}
+
+.post-textarea .md-prose li > p {
+    margin: 0;
+}
+
+.post-textarea .md-prose blockquote {
+    margin: 0 0 0.75rem 0;
+    padding-left: 0.875rem;
+    border-left: 3px solid var(--tnra-border);
+    color: var(--tnra-text-secondary);
+}
+
+.post-textarea .md-prose a {
+    color: var(--tnra-primary-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.post-textarea .md-prose code,
+.post-textarea .md-prose pre {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--tnra-surface-dim);
+    border-radius: var(--tnra-radius-sm);
+}
+
+.post-textarea .md-prose code {
+    padding: 0.1em 0.3em;
+}
+
+.post-textarea .md-prose pre {
+    margin: 0 0 0.75rem 0;
+    padding: 0.75rem;
+    overflow-x: auto;
+}
+
+.post-textarea .md-prose pre code {
+    padding: 0;
+    background: none;
+}
+
+.post-textarea .md-prose hr {
+    margin: 1rem 0;
+    border: none;
+    border-top: 1px solid var(--tnra-border);
+}
+
+/* Touch devices: full 44px targets in the toolbar */
+@media (pointer: coarse) {
+    .post-textarea .md-button {
+        width: 44px;
+        height: 44px;
+    }
 }
 
 .post-textfield {
@@ -137,7 +314,6 @@
 }
 
 /* Vaadin label styling — softer, not competing with content */
-.post-textarea::part(label),
 .post-textfield::part(label) {
     font-size: 0.8rem;
     font-weight: 500;
@@ -155,16 +331,35 @@
    READ-ONLY STATE
    ========================================= */
 
-.post-textarea[readonly]::part(input-field),
+.post-textarea[readonly] .md-box,
 .post-textfield[readonly]::part(input-field) {
     background-color: var(--tnra-readonly-bg);
     border-color: var(--tnra-readonly-border);
 }
 
-.post-textarea[readonly] textarea,
+.post-textarea[readonly] .md-prose,
 .post-textfield[readonly] input {
     color: var(--tnra-text-muted);
     cursor: default;
+}
+
+.post-textarea[readonly] .md-box:hover,
+.post-textarea[readonly] .md-box:focus-within {
+    border-color: var(--tnra-readonly-border);
+    box-shadow: none;
+}
+
+/* A finished post reads as text, not as an empty form waiting for input */
+.post-textarea[readonly] .md-prose {
+    min-height: 0;
+}
+
+.post-textarea[readonly] .md-prose blockquote {
+    color: inherit;
+}
+
+.post-textarea[readonly] .md-prose a {
+    cursor: pointer;
 }
 
 

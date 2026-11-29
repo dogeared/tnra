@@ -23,6 +23,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>21</java.version>
         <vaadin.version>25.3.2</vaadin.version>
+        <commonmark.version>0.33.0</commonmark.version>
     </properties>
 
     <dependencies>
@@ -76,6 +77,17 @@
             <groupId>org.apache.httpcomponents.client5</groupId>
             <artifactId>httpclient5</artifactId>
             <version>5.6.5</version>
+        </dependency>
+        <dependency>
+            <!-- Post text is stored as markdown; this renders it for email and Slack. -->
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark</artifactId>
+            <version>${commonmark.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark-ext-gfm-strikethrough</artifactId>
+            <version>${commonmark.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>

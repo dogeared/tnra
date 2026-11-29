@@ -90,4 +90,36 @@ public class EMailPostRendererTests {
 
         assertTrue(rendered.contains("No stats recorded"));
     }
+
+    @Test
+    public void testRender_MarkdownFieldsBecomeHtml() {
+        Intro intro = new Intro();
+        intro.setWidwytk("some **bold** text\nsecond line");
+        intro.setKryptonite("kry");
+        intro.setWhatAndWhen("- one\n- two");
+        post.setIntro(intro);
+
+        Category personal = new Category();
+        personal.setBest("<script>alert(1)</script>");
+        personal.setWorst(null);
+        post.setPersonal(personal);
+
+        Category blank = new Category();
+        blank.setBest("  ");
+        blank.setWorst("wor");
+        post.setFamily(blank);
+        post.setWork(blank);
+
+        post.setState(PostState.IN_PROGRESS);
+        post.setStart(new Date());
+
+        String rendered = eMailPostRenderer.render(post);
+
+        assertTrue(rendered.contains("<p>some <strong>bold</strong> text<br />\nsecond line</p>"));
+        assertTrue(rendered.contains("<ul>\n<li>one</li>\n<li>two</li>\n</ul>"));
+        assertTrue(rendered.contains("&lt;script&gt;"));
+        assertTrue(!rendered.contains("<script>"));
+        assertTrue(rendered.contains("<h3>Worst:</h3>\n<p>not set</p>"));
+        assertTrue(rendered.contains("<h3>Best:</h3>\n<p>not set</p>"));
+    }
 }

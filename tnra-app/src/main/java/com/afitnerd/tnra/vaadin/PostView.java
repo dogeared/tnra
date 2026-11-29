@@ -18,7 +18,6 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.IntegerField;
-import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.AfterNavigationEvent;
@@ -88,21 +87,21 @@ public class PostView extends VerticalLayout implements AfterNavigationObserver,
     boolean showingCompletedPosts = false; // package-private for testing
     
     // Intro section — package-private for testing
-    TextArea widwytkField;
+    MarkdownEditor widwytkField;
     TextField kryptoniteField;
-    TextArea whatAndWhenField;
+    MarkdownEditor whatAndWhenField;
 
     // Personal section — package-private for testing
-    TextArea personalBestField;
-    TextArea personalWorstField;
+    MarkdownEditor personalBestField;
+    MarkdownEditor personalWorstField;
 
     // Family section — package-private for testing
-    TextArea familyBestField;
-    TextArea familyWorstField;
+    MarkdownEditor familyBestField;
+    MarkdownEditor familyWorstField;
 
     // Work section — package-private for testing
-    TextArea workBestField;
-    TextArea workWorstField;
+    MarkdownEditor workBestField;
+    MarkdownEditor workWorstField;
     
     private boolean isUpdating = false;
 
@@ -797,7 +796,7 @@ public class PostView extends VerticalLayout implements AfterNavigationObserver,
         sectionTitle.addClassName("section-title");
 
         // WIDWYTK field
-        widwytkField = new TextArea("What I Don't Want You To Know");
+        widwytkField = new MarkdownEditor("What I Don't Want You To Know");
         widwytkField.addClassName("post-textarea");
 
         // Kryptonite field
@@ -805,7 +804,7 @@ public class PostView extends VerticalLayout implements AfterNavigationObserver,
         kryptoniteField.addClassName("post-textfield");
 
         // What and When field
-        whatAndWhenField = new TextArea("What and When");
+        whatAndWhenField = new MarkdownEditor("What and When");
         whatAndWhenField.addClassName("post-textarea");
 
         section.add(sectionTitle, widwytkField, kryptoniteField, whatAndWhenField);
@@ -819,10 +818,10 @@ public class PostView extends VerticalLayout implements AfterNavigationObserver,
         H3 sectionTitle = new H3(title);
         sectionTitle.addClassName("section-title");
 
-        TextArea bestField = new TextArea("Best");
+        MarkdownEditor bestField = new MarkdownEditor("Best");
         bestField.addClassName("post-textarea");
 
-        TextArea worstField = new TextArea("Worst");
+        MarkdownEditor worstField = new MarkdownEditor("Worst");
         worstField.addClassName("post-textarea");
 
         // Store references based on category type (Binder handles value change listeners)
@@ -1102,8 +1101,8 @@ public class PostView extends VerticalLayout implements AfterNavigationObserver,
     }
 
     private String getFieldLabel(HasValue<?, ?> field) {
-        if (field instanceof TextArea ta) {
-            return ta.getLabel();
+        if (field instanceof MarkdownEditor editor) {
+            return editor.getLabel();
         }
         if (field instanceof TextField tf) {
             return tf.getLabel();

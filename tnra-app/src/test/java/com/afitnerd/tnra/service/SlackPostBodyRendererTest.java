@@ -122,6 +122,23 @@ class SlackPostBodyRendererTest {
             "Every line of a multi-line value must be prefixed with `> `");
     }
 
+    @Test
+    void translatesMarkdownFieldsToMrkdwn() {
+        Post post = new Post();
+        Intro intro = new Intro();
+        intro.setWidwytk("**bold** start\n\n- one\n- two");
+        intro.setKryptonite("**not markdown**");
+        post.setIntro(intro);
+        post.setWork(category("me &amp; you", "~~gone~~"));
+
+        String out = renderer.render(post);
+
+        assertTrue(out.contains("*What I Don't Want You To Know:*\n> *bold* start\n> \n> • one\n> • two\n"));
+        assertTrue(out.contains("*Kryptonite:*\n> **not markdown**"), "Kryptonite is a plain text field");
+        assertTrue(out.contains("*Best:*\n> me &amp; you\n"));
+        assertTrue(out.contains("*Worst:*\n> ~gone~"));
+    }
+
     private Category category(String best, String worst) {
         Category c = new Category();
         c.setBest(best);
