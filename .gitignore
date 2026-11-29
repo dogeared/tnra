@@ -72,3 +72,6 @@ tnra-landing-app/src/main/frontend/index.html
 
 # backup-to-gdrive.sh's local copies of the database dumps
 /backups/
+
+# Python bytecode cache (db_plaintext.py and friends)
+__pycache__/
