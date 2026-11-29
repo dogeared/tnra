@@ -2,6 +2,11 @@
 
 All notable changes to TNRA are documented in this file.
 
+## [11.0.1] - 2026-11-29
+
+### Changed
+- **CI actions run on Node 24.** GitHub is retiring the Node 20 action runtime and was warning on every job. `.github/workflows/tests.yml` now uses `actions/checkout@v7`, `actions/setup-java@v6`, `docker/setup-buildx-action@v4`, `docker/login-action@v4`, `docker/metadata-action@v6` and `docker/build-push-action@v7`. No inputs changed. The Docker actions only run in the publish job on `main`.
+
 ## [11.0.0] - 2026-11-29
 
 ### Added

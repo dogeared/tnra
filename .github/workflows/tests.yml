@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: pom versions must match the VERSION file
         run: |
@@ -41,10 +41,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -60,10 +60,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -77,10 +77,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -93,7 +93,7 @@ jobs:
 
       - name: Checkout badges branch into subdir
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: badges
           path: badges-branch
@@ -175,13 +175,13 @@ jobs:
       # Full history and tags: git-commit-id writes git.properties from the local
       # checkout, and a shallow checkout would leave git.tags empty and the admin
       # page's "Git Tag" as N/A.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           fetch-tags: true
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -195,16 +195,16 @@ jobs:
         id: version
         run: echo "value=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - id: meta-landing
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ghcr.io/dogeared/tnra-landing
           tags: |
@@ -213,7 +213,7 @@ jobs:
             type=raw,value=${{ steps.version.outputs.value }}
 
       - id: meta-billing
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ghcr.io/dogeared/tnra-billing
           tags: |
@@ -222,7 +222,7 @@ jobs:
             type=raw,value=${{ steps.version.outputs.value }}
 
       - id: meta-app
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ghcr.io/dogeared/tnra-app
           tags: |
@@ -231,7 +231,7 @@ jobs:
             type=raw,value=${{ steps.version.outputs.value }}
 
       - name: Push tnra-landing
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: tnra-landing-app
           platforms: linux/amd64
@@ -242,7 +242,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=tnra-landing
 
       - name: Push tnra-billing
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: tnra-billing-app
           platforms: linux/amd64
@@ -253,7 +253,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=tnra-billing
 
       - name: Push tnra-app (the-og)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: tnra-app
           platforms: linux/amd64
