@@ -82,6 +82,22 @@ const COMMANDS: Command[] = [
 
 let nextId = 0;
 
+/**
+ * Fields Tab can move between. The editor itself is included as one stop; its internal
+ * content and toolbar are not, so Tab does not walk through the formatting controls.
+ */
+const EDITABLE_FIELD_SELECTOR = [
+    'tnra-markdown-editor',
+    'input:not([type="hidden"])',
+    'textarea',
+    'vaadin-text-field',
+    'vaadin-text-area',
+    'vaadin-integer-field',
+    'vaadin-number-field',
+    'vaadin-email-field',
+    'vaadin-password-field',
+].join(',');
+
 export class TnraMarkdownEditor extends HTMLElement {
     private editor?: Editor;
     private labelEl?: HTMLLabelElement;
@@ -178,6 +194,9 @@ export class TnraMarkdownEditor extends HTMLElement {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'md-button';
+            // Formatting is applied from the editor, so keep the toolbar out of the
+            // Tab order; Tab should move straight between the post's fields.
+            button.tabIndex = -1;
             button.title = command.label;
             button.setAttribute('aria-label', command.label);
             button.setAttribute('aria-pressed', 'false');
@@ -222,6 +241,14 @@ export class TnraMarkdownEditor extends HTMLElement {
                     'aria-multiline': 'true',
                     'aria-labelledby': this.labelEl.id,
                 },
+                // Tab moves between post fields rather than into the formatting toolbar
+                // or indenting a list item.
+                handleKeyDown: (_view, event) => {
+                    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) {
+                        return false;
+                    }
+                    return this.focusAdjacentField(event.shiftKey ? -1 : 1);
+                },
             },
             onUpdate: () => {
                 this.dirty = true;
@@ -251,6 +278,39 @@ export class TnraMarkdownEditor extends HTMLElement {
         this.applyLabel();
         this.applyReadonly();
         this.updateToolbar();
+    }
+
+    /**
+     * Moves focus to the previous or next editable field in the page, skipping read-only
+     * and hidden ones. Returns false when there is nowhere to go, so the browser can keep
+     * its default Tab behaviour.
+     */
+    private focusAdjacentField(direction: 1 | -1): boolean {
+        const fields = Array.from(document.querySelectorAll<HTMLElement>(EDITABLE_FIELD_SELECTOR))
+            .filter((field) => this.isEditableField(field));
+        const index = fields.indexOf(this);
+        if (index === -1) {
+            return false;
+        }
+        const target = fields[index + direction];
+        if (!target) {
+            return false;
+        }
+        // Commit our pending edits before leaving, as a blur would.
+        this.flush();
+        target.focus();
+        return true;
+    }
+
+    private isEditableField(field: HTMLElement): boolean {
+        if (field.hasAttribute('readonly') || field.hasAttribute('disabled')) {
+            return false;
+        }
+        const control = field as HTMLInputElement & { readOnly?: boolean; disabled?: boolean };
+        if (control.readOnly || control.disabled) {
+            return false;
+        }
+        return field.getClientRects().length > 0;
     }
 
     /** Publishes pending edits to the server as markdown. */
