@@ -2,6 +2,11 @@
 
 All notable changes to TNRA are documented in this file.
 
+## [11.0.2] - 2026-12-14
+
+### Changed
+- **Tab moves between post fields, not editor controls.** Pressing Tab in a rich text field now jumps to the next editable field (Shift+Tab goes back), skipping the editor's bold/italic/list buttons instead of stopping on each one. The toolbar buttons are out of the Tab order, so keyboard navigation through a post goes field to field.
+
 ## [11.0.1] - 2026-11-29
 
 ### Changed
